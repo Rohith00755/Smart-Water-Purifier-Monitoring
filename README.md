@@ -4,6 +4,14 @@ An ESP32-S3-oriented water-quality monitoring prototype that reads TDS sensor in
 
 > **Important implementation note:** In the current checked-in firmware, pH and dissolved oxygen (DO) values are simulated in software and are not read from physical pH/DO sensors. The displayed quality score is a prototype heuristic, not a certified water-safety assessment. Do not use this project alone to determine whether water is safe to drink.
 
+![Water purifier monitor workflow. Sensors to ESP32-S3 to OLED display](docs/workflow.svg)
+
+## Check the calculation by hand
+
+For an illustrative inlet of 500 ppm and outlet of 100 ppm, the estimated reduction is **80%**. Swap the values and the [clamp](#calculation-notes) gives **0%**. Check the raw readings to see the increase.
+
+**Verification** — These are arithmetic examples. Probe accuracy requires calibration. The displayed pH and dissolved oxygen values are simulated.
+
 ## Current Features
 
 - Reads two analog TDS inputs representing inlet and outlet measurements.
